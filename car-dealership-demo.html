@@ -117,7 +117,10 @@
   .type-pill:hover{border-color:var(--acc);background:rgba(255,255,255,.07)}
   .type-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
   .type-pill svg{width:15px;height:15px;color:var(--acc);flex:none}
-  .type-pop{position:absolute;left:0;top:calc(100% + 12px);width:min(440px,calc(100vw - 40px));background:#0d0d10;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.55);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);z-index:70}
+  .type-pop{position:absolute;left:0;top:calc(100% + 12px);width:min(440px,calc(100vw - 40px));max-height:min(540px,calc(100dvh - 170px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#0d0d10;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.55);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);z-index:70}
+  .type-pop::-webkit-scrollbar{width:6px}
+  .type-pop::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+  @media(max-width:640px){.type-pop{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:74dvh}}
   .type-wrap.open .type-pop{opacity:1;transform:none;pointer-events:auto}
   @media (hover:hover) and (min-width:901px){.type-wrap:hover .type-pop{opacity:1;transform:none;pointer-events:auto}}
   .type-pop h4{font-size:19px;font-weight:650;letter-spacing:-.01em;margin-bottom:8px;padding-right:28px}
@@ -344,12 +347,35 @@
     var wrap = document.querySelector(".type-wrap");
     if (!wrap) return;
     var pill = wrap.querySelector(".type-pill");
+    var pop = wrap.querySelector(".type-pop");
     function toggle(force) {
       var open = typeof force === "boolean" ? force : !wrap.classList.contains("open");
       wrap.classList.toggle("open", open);
       pill.setAttribute("aria-expanded", open ? "true" : "false");
     }
-    pill.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
+    function place() {
+      if (window.innerWidth <= 640) { pop.style.cssText = ""; return; }
+      pop.style.position = "fixed";
+      pop.style.maxHeight = "";
+      var pr = pill.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var natural = pop.scrollHeight + 2;
+      var below = vh - pr.bottom - 24;
+      var above = pr.top - 24;
+      var mh, top;
+      if (natural <= below) { mh = natural; top = pr.bottom + 12; }
+      else if (natural <= above) { mh = natural; top = pr.top - 12 - natural; }
+      else if (below >= above) { mh = below; top = pr.bottom + 12; }
+      else { mh = above; top = 12; }
+      pop.style.maxHeight = mh + "px";
+      var w = pop.offsetWidth;
+      var left = Math.max(12, Math.min(pr.left, window.innerWidth - w - 12));
+      pop.style.top = top + "px";
+      pop.style.left = left + "px";
+    }
+    pill.addEventListener("click", function (e) { e.stopPropagation(); place(); toggle(); });
+    wrap.addEventListener("mouseenter", place);
+    window.addEventListener("resize", function () { if (wrap.classList.contains("open")) place(); });
     wrap.querySelector(".tp-x").addEventListener("click", function () { toggle(false); });
     document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) toggle(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
