@@ -272,13 +272,13 @@
     }
     if (missCount + 1 <= 1) {
       return { text: urdu
-        ? "Main aap ko sahi jawab dena chahta hun. Main Blue Flame ki services, prices, areas, hours or booking me madad kar sakta hun. Aap ko in me se kya chahiye?"
-        : "I can help with Blue Flame services, prices, areas, hours, and booking. Which of those do you need?",
+        ? "Main saaf baat karunga. Main sirf usi maloomat se jawab de sakta hun jo Blue Flame ne mujhe di he, or ye sawal us me nahi he. Main services, prices, areas, hours or booking me madad kar sakta hun. Ya team ko (713) 555-0148 par call kar len, asli banda madad kar dega."
+        : "I will be straight with you. I can only answer from the information Blue Flame has given me, and that is not in it. I can help with services, prices, service areas, hours and booking. Or call the team on (713) 555-0148 and a real person will help you.",
         chips: ["What services do you offer?", "How much is a diagnostic visit?", "Book a visit"], kind: "fallback" };
     }
     return { text: urdu
-      ? "Main is par andaza nahi lagana chahta. Team ko hand over kar deta hun. (713) 555-0148 par call karen, ya apna naam or number de den. Hum business hours me call back kar denge."
-      : "I will hand you to the team. Call (713) 555-0148 or leave your name and number and we will call you back within business hours.",
+      ? "Main andaza laga kar ghalat jawab nahi dena chahta. Aap ko team ke asli bande se mila deta hun. (713) 555-0148 par call karen, wo khud dekh lega. Ya apna naam or number yahin de den, business hours me call back aa jayegi."
+      : "I do not want to guess and give you a wrong answer. Let me put you through to a real person on the team. Call (713) 555-0148 and they will sort it out. Or leave your name and number here and they will call you back within business hours.",
       chips: ["Book a visit", "What are your hours?"], kind: "fallback" };
   }
 
@@ -288,42 +288,42 @@
   if (typeof document === "undefined") return;
 
   var CSS = [
-    ".bfx{position:fixed;right:20px;bottom:20px;z-index:80;font-family:inherit}",
-    ".bfx-launch{display:inline-flex;align-items:center;gap:9px;background:#f97316;color:#fff;border:0;border-radius:99px;padding:14px 22px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px rgba(249,115,22,.35);transition:transform .3s,opacity .3s}",
-    ".bfx-launch svg{width:20px;height:20px}",
-    ".bfx-launch:hover{transform:translateY(-2px)}",
+    ".bfx{position:fixed;right:20px;bottom:20px;z-index:80;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif}",
+    ".bfx-launch{display:inline-flex;align-items:center;gap:10px;background:#111113;color:#f4f4f2;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:15px 22px;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s,background .3s}",
+    ".bfx-launch svg{width:20px;height:20px;color:#ffa02e}",
+    ".bfx-launch:hover{transform:translateY(-2px);background:#1b1b1e}",
     ".bfx.open .bfx-launch{opacity:0;transform:scale(.85);pointer-events:none}",
-    ".bfx-panel{position:absolute;right:0;bottom:0;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 100px));background:#fff;border:1px solid #e2e8f0;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px rgba(11,45,107,.28);opacity:0;transform:translateY(14px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .4s,transform .4s}",
+    ".bfx-panel{position:absolute;right:0;bottom:0;width:min(384px,calc(100vw - 32px));height:min(560px,calc(100dvh - 100px));background:#0b0b0d;border:1px solid rgba(255,255,255,.16);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);opacity:0;transform:translateY(14px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .45s cubic-bezier(.65,0,.15,1),transform .45s cubic-bezier(.65,0,.15,1)}",
     ".bfx.open .bfx-panel{opacity:1;transform:none;pointer-events:auto}",
-    ".bfx-head{display:flex;align-items:center;gap:11px;padding:14px 16px;background:#0b2d6b;color:#fff}",
-    ".bfx-flame{width:36px;height:36px;flex:none;background:#f97316;border-radius:50%;display:grid;place-items:center}",
-    ".bfx-flame svg{width:19px;height:19px}",
-    ".bfx-ht b{display:block;font-size:15.5px;font-weight:700;line-height:1.2}",
-    ".bfx-ht i{font-style:normal;font-size:12px;color:#bcd2f5}",
-    ".bfx-x{margin-left:auto;background:none;border:0;color:#bcd2f5;cursor:pointer;padding:6px;display:grid;place-items:center}",
+    ".bfx-head{display:flex;align-items:center;gap:11px;padding:15px 16px;background:#101013;border-bottom:1px solid rgba(255,255,255,.1);color:#f3f3f1}",
+    ".bfx-flame{width:38px;height:38px;flex:none;background:#ffa02e;border-radius:11px;display:grid;place-items:center}",
+    ".bfx-flame svg{width:20px;height:20px}",
+    ".bfx-ht b{display:block;font-size:15.5px;font-weight:650;line-height:1.2;color:#f3f3f1}",
+    ".bfx-ht i{font-style:normal;font-size:12px;color:#8c8c92}",
+    ".bfx-x{margin-left:auto;background:none;border:0;color:#8c8c92;cursor:pointer;padding:6px;display:grid;place-items:center}",
     ".bfx-x:hover{color:#fff}",
     ".bfx-x svg{width:16px;height:16px}",
-    ".bfx-msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:9px;background:#f6f9ff;scrollbar-width:thin}",
-    ".bfx-msg{max-width:85%;padding:10px 13px;border-radius:15px;font-size:14px;line-height:1.55;animation:bfxin .3s ease}",
-    ".bfx-msg.bot{background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:5px;color:#1e293b;align-self:flex-start}",
-    ".bfx-msg.user{background:#0b2d6b;color:#fff;border-bottom-right-radius:5px;align-self:flex-end;font-weight:500}",
-    ".bfx-msg a{color:#0b2d6b;text-decoration:underline;text-underline-offset:2px;word-break:break-all}",
-    ".bfx-msg.user a{color:#ffd9bd}",
+    ".bfx-msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:9px;background:#070708;scrollbar-width:thin}",
+    ".bfx-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;animation:bfxin .35s cubic-bezier(.22,1,.36,1)}",
+    ".bfx-msg.bot{background:#17171a;border:1px solid rgba(255,255,255,.09);border-bottom-left-radius:5px;color:#f3f3f1;align-self:flex-start}",
+    ".bfx-msg.user{background:#ffa02e;color:#1a1206;border-bottom-right-radius:5px;align-self:flex-end;font-weight:550}",
+    ".bfx-msg a{color:#ffa02e;text-decoration:underline;text-underline-offset:2px;word-break:break-all}",
+    ".bfx-msg.user a{color:#1a1206}",
     "@keyframes bfxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}",
     ".bfx-typing{display:inline-flex;gap:5px;padding:13px 15px}",
-    ".bfx-typing span{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:bfxdot 1.1s infinite}",
+    ".bfx-typing span{width:7px;height:7px;border-radius:50%;background:#8c8c92;animation:bfxdot 1.1s infinite}",
     ".bfx-typing span:nth-child(2){animation-delay:.15s}",
     ".bfx-typing span:nth-child(3){animation-delay:.3s}",
     "@keyframes bfxdot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}",
-    ".bfx-chips{display:flex;flex-wrap:wrap;gap:7px;padding:6px 14px 4px;background:#f6f9ff}",
+    ".bfx-chips{display:flex;flex-wrap:wrap;gap:7px;padding:8px 14px 6px;background:#070708}",
     ".bfx-chips:empty{padding:0}",
-    ".bfx-chip{background:#fff;border:1px solid #c7d7f2;color:#0b2d6b;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}",
-    ".bfx-chip:hover{background:#0b2d6b;color:#fff}",
-    ".bfx-bar{display:flex;gap:9px;padding:11px 12px;border-top:1px solid #e2e8f0;background:#fff}",
-    ".bfx-in{flex:1;background:#f6f9ff;border:1px solid #dbe4f3;border-radius:99px;padding:11px 15px;font:inherit;font-size:14px;color:#1e293b;outline:none}",
-    ".bfx-in:focus{border-color:#0b2d6b}",
-    ".bfx-in::placeholder{color:#8aa0c2}",
-    ".bfx-send{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#f97316;color:#fff;display:grid;place-items:center;cursor:pointer}",
+    ".bfx-chip{background:transparent;border:1px solid rgba(255,255,255,.25);color:#f3f3f1;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:550;cursor:pointer;transition:background .25s,color .25s,border-color .25s}",
+    ".bfx-chip:hover{background:#f3f3f1;color:#050506;border-color:transparent}",
+    ".bfx-bar{display:flex;gap:9px;padding:11px 12px;border-top:1px solid rgba(255,255,255,.1);background:#0b0b0d}",
+    ".bfx-in{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:11px 15px;font:inherit;font-size:14.5px;color:#f3f3f1;outline:none}",
+    ".bfx-in:focus{border-color:#ffa02e}",
+    ".bfx-in::placeholder{color:#71717a}",
+    ".bfx-send{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#ffa02e;color:#1a1206;display:grid;place-items:center;cursor:pointer}",
     ".bfx-send svg{width:18px;height:18px}"
   ].join("\n");
   var style = document.createElement("style");
@@ -333,7 +333,7 @@
   var BUBBLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
   var SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
   var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
-  var FLAME = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1.2-3.7C17.3 7 16.5 8.4 15.6 9 15.9 6 14.6 3.4 12 2zM6.8 8.6C6.3 9.8 6 11.1 6 12.5A6 6 0 0 0 18 12.5c0-.4 0-.8-.1-1.2A5.5 5.5 0 0 1 7 12.5c0-1.4-.1-2.7-.2-3.9z" opacity=".95"/></svg>';
+  var FLAME = '<svg viewBox="0 0 24 24" fill="#1a1206" aria-hidden="true"><path d="M12 2c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1.2-3.7C17.3 7 16.5 8.4 15.6 9 15.9 6 14.6 3.4 12 2zM6.8 8.6C6.3 9.8 6 11.1 6 12.5A6 6 0 0 0 18 12.5c0-.4 0-.8-.1-1.2A5.5 5.5 0 0 1 7 12.5c0-1.4-.1-2.7-.2-3.9z" opacity=".95"/></svg>';
 
   var root = document.createElement("div");
   root.className = "bfx";

@@ -5,213 +5,230 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Starline Auto Gallery | Used Cars in Houston, TX</title>
 <meta name="description" content="Starline Auto Gallery sells inspected used sedans, SUVs and trucks in Houston. Every car gets a 150-point inspection, a free history report and a free 90-day powertrain warranty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-    --char:#17181c; --char2:#22242b; --panel:#1e2026; --red:#d92323; --red2:#b91c1c;
-    --ink:#1c1e24; --muted:#5d6470; --line:#e4e6ea; --bg:#f4f5f7; --gold:#e8b34b;
+    --bg:#050506; --bg2:#0a0a0c; --panel:#101013; --panel2:#17171a;
+    --fg:#f3f3f1; --mut:#9a9aa2; --line:rgba(255,255,255,.13);
+    --acc:#e8b34b; --acc-ink:#1a1206; --ease:cubic-bezier(.65,0,.15,1);
   }
   html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-  a{color:var(--red2)}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-  .demo-strip{background:#0a0a0a;color:#f4f4f2;text-align:center;font-size:13.5px;padding:9px 16px}
-  .demo-strip a{color:#ffb37a;font-weight:600}
-  header.site{position:sticky;top:0;z-index:40;background:var(--char);color:#fff;border-bottom:3px solid var(--red)}
-  .site-in{display:flex;align-items:center;gap:14px;padding:14px 0}
-  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
-  .logo-mark{width:42px;height:42px;border-radius:10px;background:var(--red);display:grid;place-items:center;flex:none}
+  body{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+  ::selection{background:var(--acc);color:var(--acc-ink)}
+  a{color:var(--acc)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+  .strip{border-bottom:1px solid var(--line);padding:10px 16px;text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+  .strip a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:1px solid var(--acc)}
+  header.site{position:sticky;top:0;z-index:40;background:rgba(5,5,6,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .site-in{display:flex;align-items:center;gap:14px;padding:16px 0}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg)}
+  .logo-mark{width:44px;height:44px;border-radius:12px;background:var(--acc);display:grid;place-items:center;flex:none}
   .logo-mark svg{width:24px;height:24px}
-  .logo b{font-size:19px;letter-spacing:.01em;line-height:1.15;display:block;text-transform:uppercase}
-  .logo span{font-size:12.5px;color:#b9bec9}
-  .head-right{margin-left:auto;display:flex;align-items:center;gap:12px}
-  .head-hours{font-size:13px;color:#b9bec9;text-align:right;line-height:1.35}
-  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:12px 22px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:0;transition:transform .25s,background .25s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-call{background:#fff;color:var(--char)}
-  .btn-chat{background:var(--red);color:#fff}
-  .btn-chat:hover{background:var(--red2)}
-  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
-  .hero{background:linear-gradient(155deg,#101116 0%,#1d1f26 60%,#2a1215 130%);color:#fff;position:relative;overflow:hidden}
-  .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
-  .hero-in{padding:74px 0 84px;position:relative;z-index:1;max-width:740px}
-  .hero .tag{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;letter-spacing:.02em}
-  .hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.08;letter-spacing:-.015em;margin:20px 0 16px;font-weight:800;text-transform:uppercase}
-  .hero h1 em{font-style:normal;color:#ff5a5a}
-  .hero p{font-size:18px;color:#cfd4de;max-width:580px}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:14.5px;color:#e8ebf0}
-  .hero-points span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--red);margin-right:9px;vertical-align:2px}
-  section.block{padding:66px 0}
-  section.alt{background:var(--bg)}
-  section.dark{background:var(--char);color:#fff}
-  .kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-  section.dark .kicker{color:#ff7a7a}
-  h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.015em;line-height:1.15;margin:10px 0 12px;text-transform:uppercase}
-  .lead{color:var(--muted);font-size:16.5px;max-width:640px}
-  section.dark .lead{color:#b9bec9}
-  .grid{display:grid;gap:18px;margin-top:34px}
+  .logo b{font-size:18.5px;font-weight:650;letter-spacing:-.01em;line-height:1.15;display:block}
+  .logo span{font-size:12.5px;color:var(--mut)}
+  .head-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .head-hours{font-size:13px;color:var(--mut);text-align:right;line-height:1.4}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;overflow:hidden;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:15px 27px;font:inherit;font-size:15.5px;font-weight:550;color:var(--fg);background:transparent;text-decoration:none;cursor:pointer;transition:color .45s var(--ease),border-color .45s}
+  .btn::before{content:"";position:absolute;inset:0;background:#f3f3f1;transform:translateY(101%);border-radius:50% 50% 0 0/100% 100% 0 0;transition:transform .55s var(--ease),border-radius .55s var(--ease);z-index:0}
+  .btn:hover::before{transform:translateY(0);border-radius:0}
+  .btn:hover{color:#050506}
+  .btn span{position:relative;z-index:1}
+  .btn{white-space:nowrap}
+  .btn-acc{background:var(--acc);border-color:transparent;color:var(--acc-ink)}
+  .btn-acc:hover{color:var(--acc-ink)}
+  .btn-sm{padding:12px 22px;font-size:14.5px}
+  .hero{position:relative;padding:clamp(84px,11vw,140px) 0 clamp(64px,8vw,96px);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 380px at 78% 8%,rgba(232,179,75,.13),rgba(232,179,75,0) 65%),radial-gradient(560px 320px at 8% 90%,rgba(232,179,75,.05),rgba(232,179,75,0) 60%);pointer-events:none}
+  .hero-in{position:relative;max-width:900px}
+  .kick{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+  .kick::before{content:"";width:34px;height:1px;background:var(--acc)}
+  .hero h1{font-size:clamp(46px,7.4vw,98px);font-weight:560;letter-spacing:-.035em;line-height:1.02;margin:26px 0 22px}
+  .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+  .ln i{display:block;font-style:normal;transform:translateY(112%);filter:blur(10px);animation:lineUp 1.15s var(--ease) forwards}
+  .ln:nth-child(2) i{animation-delay:.16s}
+  .ln i.acc{color:var(--acc)}
+  @keyframes lineUp{to{transform:translateY(0);filter:blur(0)}}
+  .hero p{font-size:18.5px;color:var(--mut);max-width:600px;line-height:1.65}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .stats{display:flex;flex-wrap:wrap;gap:26px 54px;margin-top:clamp(48px,6vw,72px);padding-top:30px;border-top:1px solid var(--line)}
+  .stat b{display:block;font-size:31px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+  .stat b em{font-style:normal;color:var(--acc)}
+  .stat span{font-size:13.5px;color:var(--mut)}
+  section.block{padding:clamp(84px,11vw,130px) 0}
+  .kick2{font-size:12.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+  h2{font-size:clamp(32px,4.8vw,56px);font-weight:550;letter-spacing:-.03em;line-height:1.08;margin:16px 0 14px}
+  .lead{color:var(--mut);font-size:17px;max-width:620px;line-height:1.65}
+  .srows{margin-top:clamp(38px,5vw,58px);border-bottom:1px solid var(--line)}
+  .srow{display:grid;grid-template-columns:64px 1fr 1.2fr 52px;gap:8px 26px;align-items:center;width:100%;padding:clamp(24px,3.4vw,36px) 0;border-top:1px solid var(--line)}
+  .srow .num{font-size:14px;font-weight:700;color:var(--acc);letter-spacing:.08em}
+  .srow h3{font-size:clamp(23px,3vw,34px);font-weight:540;letter-spacing:-.02em;line-height:1.15;transition:transform .55s var(--ease)}
+  .srow p{color:var(--mut);font-size:15.5px;line-height:1.6}
+  .srow .arr{width:46px;height:46px;flex:none;border:1px solid rgba(255,255,255,.22);border-radius:50%;display:grid;place-items:center;color:#c9c9d1;transition:background .35s,color .35s,border-color .35s,transform .55s var(--ease)}
+  .srow .arr svg{width:17px;height:17px}
+  .srow:hover h3{transform:translateX(10px)}
+  .srow:hover .arr{background:var(--acc);border-color:transparent;color:var(--acc-ink);transform:rotate(-38deg)}
+  .grid{display:grid;gap:18px;margin-top:clamp(38px,5vw,54px)}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
-  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 6px 20px rgba(16,17,22,.05)}
-  .type-card{border-top:5px solid var(--red)}
-  .type-card .amt{font-size:15px;font-weight:700;color:var(--red2);letter-spacing:.02em;text-transform:uppercase}
-  .type-card h3{font-size:22px;margin:4px 0 8px;letter-spacing:-.01em;text-transform:uppercase}
-  .type-card p{font-size:14.5px;color:var(--muted)}
-  .card .ic{width:46px;height:46px;border-radius:12px;background:#fdecec;display:grid;place-items:center;margin-bottom:14px}
-  .card .ic svg{width:23px;height:23px;stroke:var(--red2)}
-  .card h3{font-size:17.5px;margin-bottom:7px;letter-spacing:-.01em}
-  .why-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-  .strip{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-  .strip .panel{background:var(--char2);border:1px solid #34363f;border-radius:18px;padding:30px}
-  .strip .panel h3{font-size:19px;margin-bottom:10px}
-  .strip .panel p,.strip .panel li{color:#c6ccd6;font-size:15px}
-  .strip .panel ul{list-style:none;margin-top:8px}
-  .strip .panel li{padding:5px 0;border-top:1px dashed #34363f}
-  .strip .panel li:first-child{border-top:0}
-  .strip .panel .big{font-size:30px;font-weight:800;color:#fff}
-  .info-band{background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
-  .info-band h3{font-size:19px;margin-bottom:10px}
-  .info-band p{color:var(--muted);font-size:15px}
-  .info-band .big{font-size:23px;font-weight:800;color:var(--ink)}
-  .contact-in{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
-  .contact-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px}
-  .contact-card p{font-size:15.5px;color:var(--muted);margin-bottom:8px}
-  .contact-card .big{font-size:26px;font-weight:800;color:var(--red2);text-decoration:none;display:inline-block;margin:4px 0 10px}
-  footer.site{background:#0c0d10;color:#9aa1ad;padding:38px 0;font-size:14px}
-  footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-  footer.site b{color:#fff}
-  .note{font-size:13px;color:var(--muted);margin-top:18px}
-  @media (max-width:860px){
-    .grid.c3,.why-list,.strip,.info-band,.contact-in{grid-template-columns:1fr}
+  .pcard{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px 30px;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+  .pcard::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.07),rgba(255,255,255,0));transform:skewX(-18deg);transition:left .8s var(--ease);pointer-events:none}
+  .pcard:hover{transform:translateY(-5px);border-color:rgba(232,179,75,.45);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+  .pcard:hover::after{left:130%}
+  .pcard h3{font-size:clamp(24px,2.6vw,32px);font-weight:560;letter-spacing:-.02em;margin-bottom:8px}
+  .pcard .amt{font-size:13.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+  .pcard p{font-size:15.5px;color:var(--mut);line-height:1.65}
+  .note{font-size:13.5px;color:var(--mut);margin-top:20px}
+  .light{background:#f4f4f2;color:#101012}
+  .light .lead{color:#5d5d63}
+  .light-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(36px,5vw,52px)}
+  .lpanel{background:#fff;border:1px solid #e3e2dc;border-radius:22px;padding:32px 30px}
+  .lpanel h3{font-size:21px;font-weight:620;letter-spacing:-.015em;margin-bottom:10px}
+  .lpanel p{font-size:15.5px;color:#5d5d63;line-height:1.65}
+  .lpanel .big{font-size:34px;font-weight:680;letter-spacing:-.03em;margin:14px 0 6px}
+  .lpanel .big em{font-style:normal;color:#a87b1d}
+  .lpanel ul{list-style:none;margin-top:14px}
+  .lpanel ul li{padding:8px 0;border-top:1px solid #e9e8e2;font-size:15px;color:#2a2a2e}
+  .lpanel ul li:first-child{border-top:0}
+  .btn-dk{border-color:rgba(16,16,18,.35);color:#101012}
+  .btn-dk::before{background:#101012}
+  .btn-dk:hover{color:#f4f4f2}
+  .info-band{border:1px solid var(--line);border-radius:24px;background:var(--bg2);padding:clamp(30px,4.5vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}
+  .info-band h3{font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+  .info-band .big{font-size:clamp(24px,3vw,32px);font-weight:620;letter-spacing:-.02em;line-height:1.2}
+  .info-band p{color:var(--mut);font-size:15.5px;margin-top:10px;line-height:1.65}
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+  .ccard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px}
+  .ccard p{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+  .ccard .big{display:inline-block;font-size:29px;font-weight:680;letter-spacing:-.02em;color:var(--fg);text-decoration:none;margin:2px 0 20px}
+  .ccard .big:hover{color:var(--acc)}
+  .ccard .row{font-size:16px;color:#d8d8dc;text-transform:none;letter-spacing:0;margin-bottom:18px;line-height:1.55}
+  .ccard .row b{color:var(--fg)}
+  footer.site{border-top:1px solid var(--line);padding:44px 0 0;overflow:hidden}
+  .foot-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut);padding-bottom:34px}
+  .foot-row b{color:var(--fg)}
+  .foot-row a{color:#ffce7a;text-decoration:none}
+  .giant{font-size:clamp(56px,12.6vw,178px);font-weight:720;letter-spacing:-.02em;line-height:.92;color:#141416;white-space:nowrap;pointer-events:none;user-select:none}
+  .giant em{font-style:normal;color:var(--acc)}
+  .rv{opacity:0;transform:translateY(36px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
+  .rv.in{opacity:1;transform:none;filter:blur(0)}
+  @media (max-width:900px){
+    .grid.c3,.light-grid,.info-band,.contact-grid{grid-template-columns:1fr}
+    .srow{grid-template-columns:44px 1fr 44px}
+    .srow p{grid-column:2/3}
+    .srow .arr{grid-row:1}
     .head-hours{display:none}
-    .hero-in{padding:52px 0 60px}
-    section.block{padding:48px 0}
+    .btn-sm{padding:11px 17px;font-size:13.5px}
+    .logo b{font-size:16.5px}
+    .giant{font-size:clamp(44px,13.5vw,120px)}
   }
 </style>
 </head>
 <body>
 
-<div class="demo-strip">Demo website built by <a href="https://agentxwebsolutions.com" target="_blank" rel="noopener">AgentX</a>. Fictional company.</div>
+<div class="strip">Demo website built by <a href="https://agentxwebsolutions.com" target="_blank" rel="noopener">AgentX</a> &nbsp;·&nbsp; Fictional company</div>
 
 <header class="site">
   <div class="wrap site-in">
     <a class="logo" href="#">
-      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.5 14.3 8l5.7.5-4.3 3.8 1.3 5.6L12 15.2l-5 2.7 1.3-5.6L4 8.5 9.7 8z"/></svg></span>
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="#1a1206" aria-hidden="true"><path d="M12 2.5 14.3 8l5.7.5-4.3 3.8 1.3 5.6L12 15.2l-5 2.7 1.3-5.6L4 8.5 9.7 8z"/></svg></span>
       <span><b>Starline Auto Gallery</b><span>Used cars, checked properly</span></span>
     </a>
     <div class="head-right">
       <div class="head-hours">Mon to Sat, 9am to 8pm<br>Sunday closed</div>
-      <a class="btn btn-call" href="tel:+17135550162">(713) 555-0162</a>
+      <a class="btn btn-sm" href="tel:+17135550162"><span>(713) 555-0162</span></a>
     </div>
   </div>
 </header>
 
 <div class="hero">
   <div class="wrap hero-in">
-    <span class="tag">4820 Gulf Freeway, Houston, TX</span>
-    <h1>Used cars you can <em>actually</em> trust.</h1>
+    <span class="kick">4820 Gulf Freeway · Houston, TX</span>
+    <h1><span class="ln"><i>Used cars you can</i></span><span class="ln"><i class="acc">actually trust.</i></span></h1>
     <p>Every car on our lot passes a 150-point inspection and comes with a free history report and a free 90-day powertrain warranty. No games, no pressure.</p>
     <div class="hero-cta">
-      <button class="btn btn-chat" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()">Chat about a car</button>
-      <a class="btn btn-ghost" href="tel:+17135550162">Call (713) 555-0162</a>
+      <button class="btn btn-acc" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()"><span>Chat about a car</span></button>
+      <a class="btn" href="tel:+17135550162"><span>Call (713) 555-0162</span></a>
     </div>
-    <div class="hero-points">
-      <span>Budget cars from $8,900 (example)</span>
-      <span>Financing with pre-approval</span>
-      <span>3-day exchange policy</span>
+    <div class="stats">
+      <div class="stat rv"><b>150<em>-</em>point</b><span>Inspection on every single car</span></div>
+      <div class="stat rv" style="--d:.1s"><b>90<em>-</em>day</b><span>Powertrain warranty, free</span></div>
+      <div class="stat rv" style="--d:.2s"><b>3<em>-</em>day</b><span>Exchange if the car is not right</span></div>
     </div>
   </div>
 </div>
 
 <section class="block">
   <div class="wrap">
-    <div class="kicker">Shop by type</div>
-    <h2>What are you looking for?</h2>
-    <p class="lead">Fresh stock lands through the week. These are example price ranges to give you the shape of the lot.</p>
+    <div class="kick2 rv">Shop by type</div>
+    <h2 class="rv" style="--d:.08s">What are you looking for?</h2>
+    <p class="lead rv" style="--d:.16s">Fresh stock lands through the week. These are example price ranges to give you the shape of the lot.</p>
     <div class="grid c3">
-      <div class="card type-card">
+      <div class="pcard rv">
         <div class="amt">Examples from $9,900</div>
         <h3>Sedans</h3>
         <p>Commuters and family runabouts. Cheap to run, easy to insure, and the smartest first cars on the lot.</p>
       </div>
-      <div class="card type-card">
+      <div class="pcard rv" style="--d:.1s">
         <div class="amt">Examples from $13,900</div>
         <h3>SUVs</h3>
         <p>Compact crossovers up to full-size family haulers, including proper 7-seaters with a third row.</p>
       </div>
-      <div class="card type-card">
+      <div class="pcard rv" style="--d:.2s">
         <div class="amt">Examples from $18,000</div>
         <h3>Trucks</h3>
         <p>Work-ready pickups and nicer crew cabs. Tell us what you haul and we will match the truck to the job.</p>
       </div>
     </div>
-    <p class="note">Budget picks start from $8,900 (example). Most cars on the lot land between $12,000 and $35,000. All prices on this page are example prices for this demo.</p>
+    <p class="note rv">Budget picks start from $8,900 (example). Most cars on the lot land between $12,000 and $35,000. All prices on this page are example prices for this demo.</p>
   </div>
 </section>
 
-<section class="block alt">
+<section class="block" style="padding-top:0">
   <div class="wrap">
-    <div class="kicker">Buy with confidence</div>
-    <h2>Checked, covered, exchangeable</h2>
-    <div class="why-list">
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <h3>150-point inspection</h3>
-        <p>Engine, brakes, tires, electrics, the lot. Anything safety-related is fixed before the car goes on sale. You can see the summary.</p>
-      </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg></div>
-        <h3>Free 90-day warranty</h3>
-        <p>Every car carries a free 90-day powertrain warranty, covering engine and transmission. Longer cover is available if you want it.</p>
-      </div>
-      <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
-        <h3>3-day exchange</h3>
-        <p>If the car is not right, swap it for another on the lot within 3 days. We would rather put you in the right car than win an argument.</p>
-      </div>
+    <div class="kick2 rv">Buy with confidence</div>
+    <h2 class="rv" style="--d:.08s">Checked, covered, exchangeable</h2>
+    <div class="srows">
+      <div class="srow rv"><span class="num">01</span><h3>150-point inspection</h3><p>Engine, brakes, tires, electrics, the lot. Anything safety-related is fixed before the car goes on sale, and you can see the summary.</p><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="srow rv"><span class="num">02</span><h3>Free 90-day warranty</h3><p>Every car carries a free 90-day powertrain warranty, covering engine and transmission. Longer cover is available if you want it.</p><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="srow rv"><span class="num">03</span><h3>3-day exchange</h3><p>If the car is not right, swap it for another on the lot within 3 days. We would rather put you in the right car than win an argument.</p><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </div>
-    <p class="note">Every car also comes with a free history report, and its title status is listed up front. Your own mechanic is welcome to check any car before you buy.</p>
+    <p class="note rv">Every car also comes with a free history report, and its title status is listed up front. Your own mechanic is welcome to check any car before you buy.</p>
   </div>
 </section>
 
-<section class="block dark">
+<section class="block light">
   <div class="wrap">
-    <div class="strip">
-      <div>
-        <div class="kicker">Financing</div>
-        <h2>Spread it out, sensibly</h2>
-        <p class="lead">We run pre-approvals in-house, so you know your real number before you fall for a car. Bad credit or no credit, the conversation still starts.</p>
-        <div class="hero-cta" style="margin-top:22px">
-          <button class="btn btn-chat" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()">Ask about financing</button>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>The shape of it</h3>
-        <p class="big">From 6.9% APR <span style="font-size:14px;font-weight:600;color:#c6ccd6">(example rate)</span></p>
+    <div class="kick2 rv">Financing &amp; trade-ins</div>
+    <h2 class="rv" style="--d:.08s">Spread it out, sensibly</h2>
+    <p class="lead rv" style="--d:.16s">We run pre-approvals in-house, so you know your real number before you fall for a car. Bad credit or no credit, the conversation still starts.</p>
+    <div class="light-grid">
+      <div class="lpanel rv">
+        <h3>Financing, the shape of it</h3>
+        <div class="big">From <em>6.9% APR</em></div>
+        <p>Example rate. Your exact terms are confirmed in writing before you sign.</p>
         <ul>
           <li>Down payments from $1,000 (example)</li>
           <li>Pre-approval before you pick a car</li>
-          <li>Your exact terms in writing before you sign</li>
           <li>A trade-in can count toward your down payment</li>
+          <li>No exact payment is quoted until the finance team runs your real numbers</li>
         </ul>
+        <div style="margin-top:20px">
+          <button class="btn btn-dk" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()"><span>Ask about financing</span></button>
+        </div>
       </div>
-    </div>
-    <div class="strip" style="margin-top:54px">
-      <div class="panel">
-        <h3>How an appraisal works</h3>
+      <div class="lpanel rv" style="--d:.12s">
+        <h3>Trade-ins, how an appraisal works</h3>
+        <p>Your old car is money here. Trade it in and the value comes straight off your next car, or toward your down payment. Still owe on it? That is workable more often than people think.</p>
         <ul>
           <li>Bring the car, title and your license</li>
           <li>We appraise it while you look around</li>
           <li>The number is in writing, and it stands</li>
           <li>We buy cars outright too, even if you are not buying</li>
         </ul>
-      </div>
-      <div>
-        <div class="kicker">Trade-ins</div>
-        <h2>Your old car is money here</h2>
-        <p class="lead">Trade it in and the value comes straight off your next car, or toward your down payment. Still owe on it? That is workable more often than people think.</p>
-        <div class="hero-cta" style="margin-top:22px">
-          <button class="btn btn-chat" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()">Ask about a trade-in</button>
+        <div style="margin-top:20px">
+          <button class="btn btn-dk" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()"><span>Ask about a trade-in</span></button>
         </div>
       </div>
     </div>
@@ -220,50 +237,68 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="kicker">Visit the lot</div>
-    <h2>Hours and location</h2>
-    <div class="info-band" style="margin-top:26px">
+    <div class="info-band rv">
       <div>
         <h3>Where we are</h3>
         <p class="big">4820 Gulf Freeway, Houston, TX</p>
-        <p style="margin-top:8px">Easy to reach from anywhere in the Houston area. Walk-ins are welcome, and booking a test drive means the car is washed, fueled and waiting out front.</p>
+        <p>Easy to reach from anywhere in the Houston area. Walk-ins are welcome, and booking a test drive means the car is washed, fueled and waiting out front.</p>
       </div>
       <div>
         <h3>When we are open</h3>
         <p class="big">Mon to Sat, 9am to 8pm</p>
-        <p style="margin-top:8px">Closed on Sundays. Found a car you like? Hold it for 48 hours with a $300 deposit (example), refunded if you change your mind inside the hold.</p>
+        <p>Closed on Sundays. Found a car you like? Hold it for 48 hours with a $300 deposit (example), refunded if you change your mind inside the hold.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block alt" id="contact">
-  <div class="wrap contact-in">
+<section class="block" id="contact" style="padding-top:0">
+  <div class="wrap contact-grid">
     <div>
-      <div class="kicker">Get in touch</div>
-      <h2>Ask us anything, or book a drive</h2>
-      <p class="lead">Open the chat and ask about cars, financing or trade-ins. The assistant answers on the spot. Leave your name and number and the team calls back within business hours.</p>
-      <div class="hero-cta" style="margin-top:22px">
-        <button class="btn btn-chat" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()">Chat with us</button>
-        <a class="btn btn-call" style="background:var(--char);color:#fff" href="tel:+17135550162">Call (713) 555-0162</a>
+      <div class="kick2 rv">Get in touch</div>
+      <h2 class="rv" style="--d:.08s">Ask us anything, or book a drive</h2>
+      <p class="lead rv" style="--d:.16s">Open the chat and ask about cars, financing or trade-ins. The assistant answers on the spot. Leave your name and number and the team calls back within business hours.</p>
+      <div class="hero-cta rv" style="--d:.24s">
+        <button class="btn btn-acc" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()"><span>Chat with us</span></button>
+        <a class="btn" href="tel:+17135550162"><span>Call (713) 555-0162</span></a>
       </div>
     </div>
-    <div class="contact-card">
+    <div class="ccard rv" style="--d:.12s">
       <p>Phone</p>
       <a class="big" href="tel:+17135550162">(713) 555-0162</a>
-      <p>Visit<br><b style="color:var(--ink)">4820 Gulf Freeway, Houston, TX</b></p>
-      <p style="margin-top:10px">Hours<br><b style="color:var(--ink)">Monday to Saturday, 9am to 8pm</b><br>Sunday closed</p>
+      <p>Visit</p>
+      <div class="row"><b>4820 Gulf Freeway, Houston, TX</b></div>
+      <p>Hours</p>
+      <div class="row"><b>Monday to Saturday, 9am to 8pm</b><br>Sunday closed</div>
     </div>
   </div>
 </section>
 
 <footer class="site">
   <div class="wrap">
-    <div><b>Starline Auto Gallery</b> · 4820 Gulf Freeway, Houston, TX · (713) 555-0162</div>
-    <div>Demo website built by <a href="https://agentxwebsolutions.com" target="_blank" rel="noopener" style="color:#ffb37a">AgentX</a>. Fictional company, example prices.</div>
+    <div class="foot-row">
+      <div><b>Starline Auto Gallery</b> · 4820 Gulf Freeway, Houston, TX · (713) 555-0162</div>
+      <div>Demo website built by <a href="https://agentxwebsolutions.com" target="_blank" rel="noopener">AgentX</a>. Fictional company, example prices.</div>
+    </div>
+    <div class="giant">STARLINE<em>.</em></div>
   </div>
 </footer>
 
+<script>
+  (function () {
+    var els = document.querySelectorAll(".rv");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 <script src="js/demo-chatbot-api.js"></script>
 </body>
 </html>
