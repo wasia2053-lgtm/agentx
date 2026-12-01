@@ -115,3 +115,7 @@ body.sub #menu a.big{font-size:clamp(36px,6.2vw,84px)}
  .pwide{padding:26px 22px}
  .pcard{padding:32px 24px 28px}
 }
+
+/* two-column card grid (chatbot types comparison) */
+.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+@media(max-width:1080px){.pgrid2{grid-template-columns:1fr;max-width:600px;margin-inline:auto}}
