@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starline Auto Gallery | Used Cars in Houston, TX</title>
+<meta name="description" content="Starline Auto Gallery sells inspected used sedans, SUVs and trucks in Houston. Every car gets a 150-point inspection, a free history report and a free 90-day powertrain warranty.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --char:#17181c; --char2:#22242b; --panel:#1e2026; --red:#d92323; --red2:#b91c1c;
+    --ink:#1c1e24; --muted:#5d6470; --line:#e4e6ea; --bg:#f4f5f7; --gold:#e8b34b;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:var(--red2)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .demo-strip{background:#0a0a0a;color:#f4f4f2;text-align:center;font-size:13.5px;padding:9px 16px}
+  .demo-strip a{color:#ffb37a;font-weight:600}
+  header.site{position:sticky;top:0;z-index:40;background:var(--char);color:#fff;border-bottom:3px solid var(--red)}
+  .site-in{display:flex;align-items:center;gap:14px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+  .logo-mark{width:42px;height:42px;border-radius:10px;background:var(--red);display:grid;place-items:center;flex:none}
+  .logo-mark svg{width:24px;height:24px}
+  .logo b{font-size:19px;letter-spacing:.01em;line-height:1.15;display:block;text-transform:uppercase}
+  .logo span{font-size:12.5px;color:#b9bec9}
+  .head-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .head-hours{font-size:13px;color:#b9bec9;text-align:right;line-height:1.35}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:12px 22px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:0;transition:transform .25s,background .25s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-call{background:#fff;color:var(--char)}
+  .btn-chat{background:var(--red);color:#fff}
+  .btn-chat:hover{background:var(--red2)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+  .hero{background:linear-gradient(155deg,#101116 0%,#1d1f26 60%,#2a1215 130%);color:#fff;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
+  .hero-in{padding:74px 0 84px;position:relative;z-index:1;max-width:740px}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;letter-spacing:.02em}
+  .hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.08;letter-spacing:-.015em;margin:20px 0 16px;font-weight:800;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:#ff5a5a}
+  .hero p{font-size:18px;color:#cfd4de;max-width:580px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:14.5px;color:#e8ebf0}
+  .hero-points span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--red);margin-right:9px;vertical-align:2px}
+  section.block{padding:66px 0}
+  section.alt{background:var(--bg)}
+  section.dark{background:var(--char);color:#fff}
+  .kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  section.dark .kicker{color:#ff7a7a}
+  h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.015em;line-height:1.15;margin:10px 0 12px;text-transform:uppercase}
+  .lead{color:var(--muted);font-size:16.5px;max-width:640px}
+  section.dark .lead{color:#b9bec9}
+  .grid{display:grid;gap:18px;margin-top:34px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 6px 20px rgba(16,17,22,.05)}
+  .type-card{border-top:5px solid var(--red)}
+  .type-card .amt{font-size:15px;font-weight:700;color:var(--red2);letter-spacing:.02em;text-transform:uppercase}
+  .type-card h3{font-size:22px;margin:4px 0 8px;letter-spacing:-.01em;text-transform:uppercase}
+  .type-card p{font-size:14.5px;color:var(--muted)}
+  .card .ic{width:46px;height:46px;border-radius:12px;background:#fdecec;display:grid;place-items:center;margin-bottom:14px}
+  .card .ic svg{width:23px;height:23px;stroke:var(--red2)}
+  .card h3{font-size:17.5px;margin-bottom:7px;letter-spacing:-.01em}
+  .why-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .strip{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .strip .panel{background:var(--char2);border:1px solid #34363f;border-radius:18px;padding:30px}
+  .strip .panel h3{font-size:19px;margin-bottom:10px}
+  .strip .panel p,.strip .panel li{color:#c6ccd6;font-size:15px}
+  .strip .panel ul{list-style:none;margin-top:8px}
+  .strip .panel li{padding:5px 0;border-top:1px dashed #34363f}
+  .strip .panel li:first-child{border-top:0}
+  .strip .panel .big{font-size:30px;font-weight:800;color:#fff}
+  .info-band{background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .info-band h3{font-size:19px;margin-bottom:10px}
+  .info-band p{color:var(--muted);font-size:15px}
+  .info-band .big{font-size:23px;font-weight:800;color:var(--ink)}
+  .contact-in{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+  .contact-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .contact-card p{font-size:15.5px;color:var(--muted);margin-bottom:8px}
+  .contact-card .big{font-size:26px;font-weight:800;color:var(--red2);text-decoration:none;display:inline-block;margin:4px 0 10px}
+  footer.site{background:#0c0d10;color:#9aa1ad;padding:38px 0;font-size:14px}
+  footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  footer.site b{color:#fff}
+  .note{font-size:13px;color:var(--muted);margin-top:18px}
+  @media (max-width:860px){
+    .grid.c3,.why-list,.strip,.info-band,.contact-in{grid-template-columns:1fr}
+    .head-hours{display:none}
+    .hero-in{padding:52px 0 60px}
+    section.block{padding:48px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip">Demo website built by <a href="https://agentxwebsolutions.com" target="_blank" rel="noopener">AgentX</a>. Fictional company.</div>
+
+<header class="site">
+  <div class="wrap site-in">
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.5 14.3 8l5.7.5-4.3 3.8 1.3 5.6L12 15.2l-5 2.7 1.3-5.6L4 8.5 9.7 8z"/></svg></span>
+      <span><b>Starline Auto Gallery</b><span>Used cars, checked properly</span></span>
+    </a>
+    <div class="head-right">
+      <div class="head-hours">Mon to Sat, 9am to 8pm<br>Sunday closed</div>
+      <a class="btn btn-call" href="tel:+17135550162">(713) 555-0162</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <span class="tag">4820 Gulf Freeway, Houston, TX</span>
+    <h1>Used cars you can <em>actually</em> trust.</h1>
+    <p>Every car on our lot passes a 150-point inspection and comes with a free history report and a free 90-day powertrain warranty. No games, no pressure.</p>
+    <div class="hero-cta">
+      <button class="btn btn-chat" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()">Chat about a car</button>
+      <a class="btn btn-ghost" href="tel:+17135550162">Call (713) 555-0162</a>
+    </div>
+    <div class="hero-points">
+      <span>Budget cars from $8,900 (example)</span>
+      <span>Financing with pre-approval</span>
+      <span>3-day exchange policy</span>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="kicker">Shop by type</div>
+    <h2>What are you looking for?</h2>
+    <p class="lead">Fresh stock lands through the week. These are example price ranges to give you the shape of the lot.</p>
+    <div class="grid c3">
+      <div class="card type-card">
+        <div class="amt">Examples from $9,900</div>
+        <h3>Sedans</h3>
+        <p>Commuters and family runabouts. Cheap to run, easy to insure, and the smartest first cars on the lot.</p>
+      </div>
+      <div class="card type-card">
+        <div class="amt">Examples from $13,900</div>
+        <h3>SUVs</h3>
+        <p>Compact crossovers up to full-size family haulers, including proper 7-seaters with a third row.</p>
+      </div>
+      <div class="card type-card">
+        <div class="amt">Examples from $18,000</div>
+        <h3>Trucks</h3>
+        <p>Work-ready pickups and nicer crew cabs. Tell us what you haul and we will match the truck to the job.</p>
+      </div>
+    </div>
+    <p class="note">Budget picks start from $8,900 (example). Most cars on the lot land between $12,000 and $35,000. All prices on this page are example prices for this demo.</p>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="kicker">Buy with confidence</div>
+    <h2>Checked, covered, exchangeable</h2>
+    <div class="why-list">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>150-point inspection</h3>
+        <p>Engine, brakes, tires, electrics, the lot. Anything safety-related is fixed before the car goes on sale. You can see the summary.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg></div>
+        <h3>Free 90-day warranty</h3>
+        <p>Every car carries a free 90-day powertrain warranty, covering engine and transmission. Longer cover is available if you want it.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+        <h3>3-day exchange</h3>
+        <p>If the car is not right, swap it for another on the lot within 3 days. We would rather put you in the right car than win an argument.</p>
+      </div>
+    </div>
+    <p class="note">Every car also comes with a free history report, and its title status is listed up front. Your own mechanic is welcome to check any car before you buy.</p>
+  </div>
+</section>
+
+<section class="block dark">
+  <div class="wrap">
+    <div class="strip">
+      <div>
+        <div class="kicker">Financing</div>
+        <h2>Spread it out, sensibly</h2>
+        <p class="lead">We run pre-approvals in-house, so you know your real number before you fall for a car. Bad credit or no credit, the conversation still starts.</p>
+        <div class="hero-cta" style="margin-top:22px">
+          <button class="btn btn-chat" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()">Ask about financing</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>The shape of it</h3>
+        <p class="big">From 6.9% APR <span style="font-size:14px;font-weight:600;color:#c6ccd6">(example rate)</span></p>
+        <ul>
+          <li>Down payments from $1,000 (example)</li>
+          <li>Pre-approval before you pick a car</li>
+          <li>Your exact terms in writing before you sign</li>
+          <li>A trade-in can count toward your down payment</li>
+        </ul>
+      </div>
+    </div>
+    <div class="strip" style="margin-top:54px">
+      <div class="panel">
+        <h3>How an appraisal works</h3>
+        <ul>
+          <li>Bring the car, title and your license</li>
+          <li>We appraise it while you look around</li>
+          <li>The number is in writing, and it stands</li>
+          <li>We buy cars outright too, even if you are not buying</li>
+        </ul>
+      </div>
+      <div>
+        <div class="kicker">Trade-ins</div>
+        <h2>Your old car is money here</h2>
+        <p class="lead">Trade it in and the value comes straight off your next car, or toward your down payment. Still owe on it? That is workable more often than people think.</p>
+        <div class="hero-cta" style="margin-top:22px">
+          <button class="btn btn-chat" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()">Ask about a trade-in</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="kicker">Visit the lot</div>
+    <h2>Hours and location</h2>
+    <div class="info-band" style="margin-top:26px">
+      <div>
+        <h3>Where we are</h3>
+        <p class="big">4820 Gulf Freeway, Houston, TX</p>
+        <p style="margin-top:8px">Easy to reach from anywhere in the Houston area. Walk-ins are welcome, and booking a test drive means the car is washed, fueled and waiting out front.</p>
+      </div>
+      <div>
+        <h3>When we are open</h3>
+        <p class="big">Mon to Sat, 9am to 8pm</p>
+        <p style="margin-top:8px">Closed on Sundays. Found a car you like? Hold it for 48 hours with a $300 deposit (example), refunded if you change your mind inside the hold.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <div class="kicker">Get in touch</div>
+      <h2>Ask us anything, or book a drive</h2>
+      <p class="lead">Open the chat and ask about cars, financing or trade-ins. The assistant answers on the spot. Leave your name and number and the team calls back within business hours.</p>
+      <div class="hero-cta" style="margin-top:22px">
+        <button class="btn btn-chat" type="button" onclick="if(window.openStarlineChat)window.openStarlineChat()">Chat with us</button>
+        <a class="btn btn-call" style="background:var(--char);color:#fff" href="tel:+17135550162">Call (713) 555-0162</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <p>Phone</p>
+      <a class="big" href="tel:+17135550162">(713) 555-0162</a>
+      <p>Visit<br><b style="color:var(--ink)">4820 Gulf Freeway, Houston, TX</b></p>
+      <p style="margin-top:10px">Hours<br><b style="color:var(--ink)">Monday to Saturday, 9am to 8pm</b><br>Sunday closed</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div><b>Starline Auto Gallery</b> · 4820 Gulf Freeway, Houston, TX · (713) 555-0162</div>
+    <div>Demo website built by <a href="https://agentxwebsolutions.com" target="_blank" rel="noopener" style="color:#ffb37a">AgentX</a>. Fictional company, example prices.</div>
+  </div>
+</footer>
+
+<script src="js/demo-chatbot-api.js"></script>
+</body>
+</html>
