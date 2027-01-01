@@ -5,15 +5,17 @@ if(!window.gsap||!window.ScrollTrigger){root.classList.add("static");return}
 if(reduce){root.classList.add("static","reduce");gsap.globalTimeline.timeScale(60)}
 gsap.registerPlugin(ScrollTrigger);
 
+/* mobile: native touch scroll, no Lenis ticker competing with the GPU */
+var isMobile=matchMedia("(max-width:760px)").matches;
 /* smooth scroll */
-var lenis=(window.Lenis&&!reduce)?new Lenis({lerp:.085,smoothWheel:true}):null;
+var lenis=(window.Lenis&&!reduce&&!isMobile)?new Lenis({lerp:.085,smoothWheel:true}):null;
 if(lenis){lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);lenis.stop()}
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var h=a.getAttribute("href");if(h.length<2)return;var el=document.querySelector(h);if(!el)return;e.preventDefault();closeMenu();lenis?lenis.scrollTo(el,{offset:0,duration:1.4}):el.scrollIntoView({behavior:"smooth"})})});
 
 /* loader: the logo keeps animating in a loop while the page loads behind it.
-   The moment the page is ready, the loader lifts and everything is already
-   in front of the user. The robot never blocks the page: it fades in
-   whenever it finishes loading. */
+   The loader lifts only once the robot has actually rendered behind it,
+   so the banner is never blank (owner's boundary). Window load alone must
+   NOT open the site: it fires while the robot is still downloading. */
 var word=document.getElementById("word");
 if(word&&!word.children.length)"AGENTX".split("").forEach(function(c){var s=document.createElement("span");s.textContent=c;word.appendChild(s)});
 root.classList.add("js-anim");
@@ -21,17 +23,20 @@ var loopTl=gsap.timeline({repeat:-1,yoyo:true,repeatDelay:.3});
 loopTl.fromTo("#loader .mark",{opacity:.12,filter:"blur(9px)"},{opacity:1,filter:"blur(0px)",duration:.95,ease:"power2.inOut"},0)
   .fromTo("#word span",{opacity:.12,filter:"blur(9px)",color:"#83838a"},{opacity:1,filter:"blur(0px)",color:"#fff",duration:.95,stagger:.09,ease:"power2.inOut"},0);
 var exitTl=gsap.timeline({paused:true});
-exitTl.to("#loader .lockup",{opacity:0,filter:"blur(6px)",duration:.5,ease:"power2.in"})
-  .to("#loader",{yPercent:-100,duration:1,ease:"power4.inOut"},"-=.15")
+/* smooth slide-up exit on every screen: gentler ease, no blur repaint
+   competing with the robot, hero text follows after the slide is moving,
+   Lenis starts only once the loader is gone (no desktop jerk) */
+/* one unit: logo and background slide up together, nothing leaves first */
+exitTl.to("#loader",{yPercent:-100,duration:.95,ease:"power3.inOut",force3D:true})
   .set("#loader",{display:"none"})
-  .add(function(){lenis&&lenis.start()},"-=.4")
-  .to(".hero .ln i",{y:0,yPercent:0,filter:"blur(0px)",duration:1.3,stagger:.14,ease:"power4.out"},"-=.9")
-  .to(".hero .rv",{opacity:1,y:0,filter:"blur(0px)",duration:1.1,stagger:.12,ease:"power3.out"},"-=.9");
+  .add(function(){lenis&&lenis.start()},"-=.35")
+  .to(".hero .ln i",{y:0,yPercent:0,filter:"blur(0px)",duration:1.1,stagger:.12,ease:"power3.out"},"-=.75")
+  .to(".hero .rv",{opacity:1,y:0,filter:"blur(0px)",duration:1,stagger:.1,ease:"power3.out"},"-=.7");
 gsap.set(".hero .ln i",{yPercent:105});
 
-/* open as soon as the page is ready (robot arrived, or full page load),
-   at least ~1.1s so the branding registers, and never later than 5s:
-   the user is never left waiting on a slow connection. */
+/* open when the robot is rendered and visible behind the loader,
+   at least ~1.1s so the branding registers. Sane fallback at 15s only
+   for a dead/slow robot CDN, so the loader never hangs for minutes. */
 var opened=false, t0=Date.now();
 function openSite(){
   if(opened)return;opened=true;
@@ -39,22 +44,38 @@ function openSite(){
   setTimeout(function(){loopTl.kill();exitTl.play()},wait);
 }
 addEventListener("robot-ready",openSite);
-addEventListener("load",openSite);
-setTimeout(openSite,5000);
+if(window.__robotReady)openSite();
+setTimeout(openSite,15000);
 
 /* generic reveal: rise + unblur on scroll */
 if(!reduce)gsap.utils.toArray(".rv").forEach(function(el){
   if(el.closest(".hero"))return;
-  gsap.to(el,{opacity:1,y:0,filter:"blur(0px)",duration:1.2,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+  if(isMobile){
+    /* scene text: trigger on the section itself, early, so the reveal
+       is settled before the section reaches centre; gentle rise only */
+    var scene=el.closest(".scene");
+    if(scene&&el.classList.contains("col")){
+      /* per-element reveal: label, heading, text, list, button one by one */
+      gsap.set(el,{opacity:1,y:0,filter:"none"});
+      gsap.fromTo(el.children,{opacity:0,y:16,filter:"blur(5px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.85,stagger:.12,ease:"power2.out",overwrite:"auto",scrollTrigger:{trigger:scene,start:"top 78%",once:true}});
+    }else{
+      gsap.fromTo(el,{opacity:0,y:16,filter:"blur(4px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.9,ease:"power2.out",overwrite:"auto",scrollTrigger:{trigger:el,start:"top 94%",once:true}});
+    }
+  }else{
+    gsap.to(el,{opacity:1,y:0,filter:"blur(0px)",duration:1.2,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+  }
 });
+
+if(isMobile){addEventListener("load",function(){ScrollTrigger.refresh()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ScrollTrigger.refresh()});}
 
 /* statement: words sharpen as you scroll */
 var p=document.getElementById("stmt");
 p.innerHTML=p.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>'}).join(" ");
-if(!reduce)gsap.to("#stmt .w",{opacity:1,filter:"blur(0px)",stagger:.5,ease:"none",scrollTrigger:{trigger:"#stmt",start:"top 80%",end:"bottom 45%",scrub:true}});
+if(!reduce)gsap.to("#stmt .w",isMobile?{opacity:1,stagger:.5,ease:"none",scrollTrigger:{trigger:"#stmt",start:"top 80%",end:"bottom 45%",scrub:true}}:{opacity:1,filter:"blur(0px)",stagger:.5,ease:"none",scrollTrigger:{trigger:"#stmt",start:"top 80%",end:"bottom 45%",scrub:true}});
 
-/* scene backgrounds drift (parallax) */
-if(!reduce)gsap.utils.toArray(".scene").forEach(function(s){
+/* scene backgrounds drift (parallax) - desktop only: scrubbing six
+   full-screen gradients is the main mobile scroll cost */
+if(!reduce&&!isMobile)gsap.utils.toArray(".scene").forEach(function(s){
   gsap.fromTo(s.querySelector(".bgfx"),{yPercent:-8,scale:1.08},{yPercent:8,scale:1,ease:"none",scrollTrigger:{trigger:s,start:"top bottom",end:"bottom top",scrub:true}});
 });
 
@@ -77,13 +98,20 @@ document.querySelectorAll(".pitem").forEach(function(item){
     panel.setAttribute("aria-hidden",String(!state));
     item.classList.toggle("open",state);
     if(state){
-      gsap.to(panel,{height:stage.offsetHeight,duration:.9,ease:"power4.inOut",overwrite:"auto",onComplete:function(){ScrollTrigger.refresh()}});
-      gsap.fromTo(panel.querySelector(".pbg"),{scale:1.12},{scale:1.03,duration:1.5,ease:"power2.out"});
-      gsap.fromTo(panel.querySelectorAll(".pin > *"),{y:34,opacity:0},{y:0,opacity:1,duration:.8,stagger:.07,delay:.25,ease:"power3.out",overwrite:"auto"});
+      gsap.to(panel,{height:stage.offsetHeight,duration:isMobile?.55:.9,ease:"power4.inOut",overwrite:"auto",onComplete:function(){ScrollTrigger.refresh()}});
+      if(!isMobile)gsap.fromTo(panel.querySelector(".pbg"),{scale:1.12},{scale:1.03,duration:1.5,ease:"power2.out"});
+      gsap.fromTo(panel.querySelectorAll(".pin > *"),{y:isMobile?18:34,opacity:0},{y:0,opacity:1,duration:isMobile?.55:.8,stagger:.07,delay:isMobile?.12:.25,ease:"power3.out",overwrite:"auto"});
     }else{
-      gsap.to(panel,{height:0,duration:.7,ease:"power4.inOut",overwrite:"auto",onComplete:function(){ScrollTrigger.refresh()}});
+      gsap.to(panel,{height:0,duration:isMobile?.45:.7,ease:"power4.inOut",overwrite:"auto",onComplete:function(){ScrollTrigger.refresh()}});
     }
   }
+  /* pre-load + pre-decode the project image on first touch, before the
+     click animation starts, so opening does not jank on image decode */
+  row.addEventListener("pointerdown",function(){
+    var bg=panel.querySelector(".pbg"),src=bg&&bg.getAttribute("data-bg");
+    if(src){var im=new Image();im.src=src;if(im.decode)im.decode().catch(function(){});
+      bg.style.backgroundImage="url('"+src+"')";bg.removeAttribute("data-bg");}
+  },{passive:true});
   row.addEventListener("click",function(){
     var willOpen=!isOpen;
     document.querySelectorAll(".pitem.open").forEach(function(o){if(o!==item){o.querySelector(".prow").dispatchEvent(new Event("click"))}});

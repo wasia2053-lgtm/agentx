@@ -20,7 +20,7 @@
   }
   function resize() {
     var r = hero.getBoundingClientRect();
-    var DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+    var DPR = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 760 ? 1 : 1.75); /* mobile: lighter hero canvas, same look */
     W = r.width; H = r.height;
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
@@ -34,9 +34,12 @@
       y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
     };
   }
+  var rafOn = false;
   function frame() {
+    rafOn = false;
+    if (!visible || document.hidden || !W) return; /* loop fully stops offscreen; IO restarts it */
+    rafOn = true;
     requestAnimationFrame(frame);
-    if (!visible || document.hidden || !W) return;
     ctx.clearRect(0, 0, W, H);
     var cx = W / 2, cy = H * 0.46, i, e;
     for (e = explosions.length - 1; e >= 0; e--) {
@@ -82,8 +85,14 @@
     if (explosions.length < 6) explosions.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 0, life: 1 });
   });
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.02 }).observe(hero);
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible && !rafOn) requestAnimationFrame(frame);
+    }, { threshold: 0.02 }).observe(hero);
   } else visible = true;
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && visible && !rafOn) requestAnimationFrame(frame);
+  });
   if ("ResizeObserver" in window) {
     var t;
     new ResizeObserver(function () { clearTimeout(t); t = setTimeout(resize, 120); }).observe(hero);
